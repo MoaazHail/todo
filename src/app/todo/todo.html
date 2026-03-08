@@ -1,0 +1,54 @@
+<!-- Upper Section -->
+<section class="position-relative" [style.]="">
+  <div class="d-flex justify-content-center align-item-center gap-4">
+    <!-- Header Title -->
+    <h1 class="text-center py-2">Add New Task</h1>
+    <!-- Save Data Button -->
+    <button class="btn btn-sm btn-secondary" type="button" (click)="onSaveData()">Save Data</button>
+  </div>
+
+  <!-- Add Form -->
+  <app-add-form [tasks]="tasks" />
+
+  <!-- Update Form -->
+  <section [class.d-none]="!isUpdate" class="py-4">
+    <app-update-form [tasks]="tasks" [id]="selectedId" />
+  </section>
+</section>
+
+<!-- Lower Sections -->
+<section>
+  <table class="table">
+    <!-- Table Header -->
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Task</th>
+        <th scope="col">Status</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+
+    <!-- Table Body -->
+    <tbody>
+      @for (task of tasks; track task!.id) {
+        <tr>
+          <!-- Task Id -->
+          <th scope="row">{{ task.id }}</th>
+
+          <!-- Task Name -->
+          <td>{{ task.name }}</td>
+
+          <!-- Task Status -->
+          <td>{{ task.status | status }}</td>
+
+          <!-- Action Buttons -->
+          <td class="d-flex justify-content-start align-item-center gap-2">
+            <button class="btn btn-sm btn-danger" (click)="onDelete(task.id)">Delete</button>
+            <button class="btn btn-sm btn-primary" (click)="openUpdate(task.id)">Update</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

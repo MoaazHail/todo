@@ -1,0 +1,39 @@
+<form
+  class="text-white align-item-center gap-4 p-4 rounded-4 sr-only bg-secondary w-50 h-50 z-4"
+  [formGroup]="updateForm"
+  (ngSubmit)="onUpdate()"
+>
+  <!-- Task Field -->
+  <div class="d-flex flex-column justify-content-start align-item-center w-100 my-3 mt-5">
+    <div>
+      <label for="task" class="pb-2">Task: </label>
+    </div>
+    <input type="text" id="task" name="task" formControlName="name" required class="w-100" />
+
+    <!-- Error Message -->
+    @if (updateForm.touched && updateForm.invalid) {
+      <span class="text-danger"> validation </span>
+    }
+  </div>
+
+  <!-- Status Field -->
+  <div class="d-flex flex-column justify-content-start align-item-center w-100 my-3">
+    <!-- Status Label -->
+    <label class="pb-3">Status:</label>
+
+    <!-- Done -->
+    <div class="d-flex justify-content-start align-item-center gap-2">
+      <input type="radio" name="status" [value]="true" formControlName="status" />
+      <span>Done</span>
+    </div>
+
+    <!-- Not Done -->
+    <div class="d-flex justify-content-start align-item-center gap-2">
+      <input type="radio" name="status" [value]="false" formControlName="status" />
+      <span>Not Done</span>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button class="btn btn-primary w-100 mt-4" type="submit">Update</button>
+</form>

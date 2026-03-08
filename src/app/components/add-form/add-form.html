@@ -1,0 +1,40 @@
+<form
+  class="d-flex flex-column justify-content-center align-item-center gap-4 mx-4 w-50"
+  #taskForm="ngForm"
+  (ngSubmit)="onSubmitForm(taskForm)"
+>
+  <!-- Task Field -->
+  <div class="d-flex flex-column justify-content-start align-item-center w-100">
+    <div>
+      <span class="text-danger">*</span>
+      <label for="task" class="pb-2">Task: </label>
+    </div>
+    <input type="text" id="task" name="task" ngModel required class="w-100" />
+
+    <!-- Error Message -->
+    @if (taskForm.touched && taskForm.invalid) {
+      <span class="text-danger"> task Name is required </span>
+    }
+  </div>
+
+  <!-- Status Field -->
+  <div class="d-flex flex-column justify-content-start align-item-center w-100">
+    <!-- Status Label -->
+    <label class="pb-3">Status:</label>
+
+    <!-- Done -->
+    <div class="d-flex justify-content-start align-item-center gap-2">
+      <input type="radio" name="status" [value]="true" ngModel />
+      <span>Done</span>
+    </div>
+
+    <!-- Not Done -->
+    <div class="d-flex justify-content-start align-item-center gap-2">
+      <input type="radio" name="status" [value]="false" [(ngModel)]="defaultValues.status" />
+      <span>Not Done</span>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button class="btn btn-primary" [disabled]="taskForm.invalid">Submit</button>
+</form>
